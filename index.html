@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>杭州 · Hangzhou</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IM+Fell+English:ital@0;1&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #f7f2ea;
+      --parchment: #ede4d3;
+      --warm-white: #faf6f0;
+      --ink: #2c2418;
+      --ink-soft: #4a3d2e;
+      --gold: #9a7040;
+      --gold-light: #c49a5a;
+      --celadon: #5a8a78;
+      --rust: #8b4a2f;
+      --muted: rgba(44,36,24,0.45);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+    .bg-paper {
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 120% 80% at 75% 55%, rgba(90,138,120,0.07) 0%, transparent 55%),
+        radial-gradient(ellipse 80% 100% at 15% 80%, rgba(154,112,64,0.07) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 60% at 85% 10%, rgba(232,210,180,0.35) 0%, transparent 50%),
+        linear-gradient(160deg, #faf6f0 0%, #f2ebe0 40%, #ede4d3 100%);
+      z-index: 0;
+    }
+    .grain {
+      position: fixed; inset: -50%; width: 200%; height: 200%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.5; pointer-events: none; z-index: 1;
+    }
+    .mountains {
+      position: fixed; bottom: 0; left: 0; width: 100%; height: 60%;
+      z-index: 2; opacity: 0;
+      animation: fadeInUp 2.5s ease forwards 0.5s;
+    }
+    .mist-layer {
+      position: fixed; width: 200%; height: 200px;
+      z-index: 3; border-radius: 50%; pointer-events: none;
+    }
+    .mist-1 { bottom: 24%; left: -50%; background: radial-gradient(ellipse at center, rgba(247,242,234,0.55) 0%, transparent 70%); animation: mistDrift 18s ease-in-out infinite; }
+    .mist-2 { bottom: 19%; left: -30%; background: radial-gradient(ellipse at center, rgba(247,242,234,0.38) 0%, transparent 70%); animation: mistDrift 24s ease-in-out infinite 3s reverse; }
+    .deco-line {
+      position: fixed; top: 0; right: 8%; width: 1px; height: 100%; z-index: 4;
+      opacity: 0; animation: fadeIn 3s ease forwards 1s;
+      background: linear-gradient(to bottom, transparent 0%, rgba(154,112,64,0.22) 30%, rgba(154,112,64,0.1) 70%, transparent 100%);
+    }
+    .deco-line-2 { right: calc(8% + 13px); opacity: 0; animation: fadeIn 3s ease forwards 1.2s; background: linear-gradient(to bottom, transparent 0%, rgba(154,112,64,0.1) 35%, rgba(154,112,64,0.06) 65%, transparent 100%); }
+    .corner { position: fixed; width: 55px; height: 55px; z-index: 10; opacity: 0; animation: fadeIn 2s ease forwards 3s; }
+    .corner-tl { top:2rem;left:2rem; border-top:1px solid rgba(154,112,64,0.4); border-left:1px solid rgba(154,112,64,0.4); }
+    .corner-tr { top:2rem;right:2rem; border-top:1px solid rgba(154,112,64,0.4); border-right:1px solid rgba(154,112,64,0.4); }
+    .corner-bl { bottom:2rem;left:2rem; border-bottom:1px solid rgba(154,112,64,0.4); border-left:1px solid rgba(154,112,64,0.4); }
+    .corner-br { bottom:2rem;right:2rem; border-bottom:1px solid rgba(154,112,64,0.4); border-right:1px solid rgba(154,112,64,0.4); }
+    .seal {
+      position: fixed; bottom: 3.5rem; right: 3rem; width: 54px; height: 54px;
+      border: 1.5px solid rgba(139,74,47,0.5); display: flex; align-items: center; justify-content: center;
+      z-index: 10; opacity: 0; animation: fadeIn 2s ease forwards 3.2s; transform: rotate(-7deg);
+    }
+    .seal span { font-family:'Noto Serif SC',serif; font-size:0.65rem; color:rgba(139,74,47,0.75); letter-spacing:0.05em; text-align:center; line-height:1.5; }
+    .container {
+      position: relative; z-index: 10; height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 2rem; text-align: center;
+    }
+    .eyebrow {
+      font-family:'IM Fell English',serif; font-style:italic;
+      font-size: clamp(0.75rem,1.5vw,0.88rem); letter-spacing:0.35em;
+      color: var(--celadon); text-transform:uppercase; margin-bottom:1.5rem;
+      opacity:0; animation: fadeInDown 1.5s ease forwards 1.2s;
+    }
+    .kanji {
+      font-family:'Noto Serif SC',serif; font-weight:300;
+      font-size: clamp(4rem,12vw,9rem); letter-spacing:0.15em;
+      color: var(--ink); line-height:1;
+      opacity:0; animation: fadeIn 2s ease forwards 1.5s;
+      text-shadow: 2px 4px 22px rgba(154,112,64,0.1); margin-bottom:0.5rem;
+    }
+    .roman-title {
+      font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:300;
+      font-size: clamp(1.8rem,5vw,3.5rem); letter-spacing:0.2em;
+      color: var(--ink-soft); opacity:0; animation: fadeIn 2s ease forwards 1.8s; margin-bottom:0.8rem;
+    }
+    .divider {
+      width:110px; height:1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin:1.2rem auto; opacity:0; animation: scaleIn 1.5s ease forwards 2.1s;
+    }
+    .tagline {
+      font-family:'IM Fell English',serif; font-style:italic;
+      font-size: clamp(0.85rem,2vw,1.05rem); color: var(--muted);
+      letter-spacing:0.06em; max-width:420px; line-height:1.9;
+      opacity:0; animation: fadeIn 2s ease forwards 2.4s; margin-bottom:3.5rem;
+    }
+    .cta-btn {
+      display:inline-flex; align-items:center; gap:1rem; padding:1rem 2.8rem;
+      border:1px solid rgba(154,112,64,0.55); background:transparent; color:var(--gold);
+      font-family:'Cormorant Garamond',serif; font-size:clamp(0.8rem,1.8vw,0.95rem);
+      letter-spacing:0.3em; text-transform:uppercase; text-decoration:none;
+      cursor:pointer; position:relative; overflow:hidden;
+      opacity:0; animation: fadeIn 2s ease forwards 2.8s;
+      transition: color 0.5s ease, border-color 0.5s ease;
+    }
+    .cta-btn::before {
+      content:''; position:absolute; inset:0; background:var(--gold);
+      transform:translateX(-101%); transition:transform 0.5s cubic-bezier(0.4,0,0.2,1); z-index:-1;
+    }
+    .cta-btn:hover { color:var(--warm-white); }
+    .cta-btn:hover::before { transform:translateX(0); }
+    .cta-btn .arrow { display:inline-block; transition:transform 0.4s ease; }
+    .cta-btn:hover .arrow { transform:translateX(5px); }
+    .scroll-hint {
+      position:fixed; bottom:2.5rem; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:0.5rem;
+      opacity:0; animation:fadeIn 2s ease forwards 3.5s; z-index:10;
+    }
+    .scroll-hint span { font-family:'IM Fell English',serif; font-style:italic; font-size:0.7rem; letter-spacing:0.2em; color:rgba(44,36,24,0.3); text-transform:uppercase; }
+    .scroll-dot { width:5px; height:5px; border-radius:50%; background:rgba(154,112,64,0.5); animation:pulse 2.5s ease-in-out infinite; }
+    @keyframes fadeIn { to { opacity:1; } }
+    @keyframes fadeInDown { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeInUp { from { opacity:0; transform:translateY(25px); } to { opacity:0.6; transform:translateY(0); } }
+    @keyframes scaleIn { from { opacity:0; transform:scaleX(0); } to { opacity:1; transform:scaleX(1); } }
+    @keyframes mistDrift { 0%,100% { transform:translateX(0); } 50% { transform:translateX(8%); } }
+    @keyframes pulse { 0%,100% { opacity:0.3; transform:scale(1); } 50% { opacity:1; transform:scale(1.4); } }
+  </style>
+</head>
+<body>
+  <div class="bg-paper"></div>
+  <div class="grain"></div>
+  <svg class="mountains" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#8aaa9a" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#f7f2ea" stop-opacity="1"/>
+      </linearGradient>
+      <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#6a9080" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#ede4d3" stop-opacity="1"/>
+      </linearGradient>
+      <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#7a9e8e" stop-opacity="0.15"/>
+        <stop offset="100%" stop-color="#f7f2ea" stop-opacity="1"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,320 L100,200 L220,280 L350,150 L480,240 L600,120 L720,200 L840,100 L960,180 L1080,80 L1200,160 L1320,100 L1440,200 L1440,500 L0,500 Z" fill="url(#m2)" opacity="0.55"/>
+    <path d="M0,380 L120,260 L260,340 L400,210 L520,300 L660,180 L780,270 L900,150 L1020,240 L1160,130 L1280,220 L1440,300 L1440,500 L0,500 Z" fill="url(#m1)"/>
+    <path d="M180,448 Q720,408 1260,448 L1260,500 L180,500 Z" fill="url(#wg)" opacity="0.7"/>
+    <g transform="translate(680,175)" opacity="0.25" fill="#5a8a78">
+      <rect x="-1" y="60" width="2" height="60"/>
+      <polygon points="-8,60 8,60 4,52 -4,52"/>
+      <polygon points="-10,52 10,52 6,44 -6,44"/>
+      <polygon points="-12,44 12,44 8,36 -8,36"/>
+      <polygon points="-14,36 14,36 10,28 -10,28"/>
+      <polygon points="-16,28 16,28 12,20 -12,20"/>
+      <polygon points="-6,20 6,20 0,10 0,10"/>
+    </g>
+    <path d="M0,462 Q180,402 360,442 Q540,482 720,432 Q900,382 1080,442 Q1260,500 1440,462 L1440,500 L0,500 Z" fill="#f7f2ea"/>
+  </svg>
+  <div class="mist-layer mist-1"></div>
+  <div class="mist-layer mist-2"></div>
+  <div class="deco-line"></div>
+  <div class="deco-line deco-line-2"></div>
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+  <div class="seal"><span>浙<br>江</span></div>
+  <div class="container">
+    <p class="eyebrow">Zhejiang · China</p>
+    <h1 class="kanji">杭州</h1>
+    <p class="roman-title">Hangzhou</p>
+    <div class="divider"></div>
+    <p class="tagline">
+      Where heaven meets earth —<br>
+      the city Marco Polo once called<br>
+      <em>the finest and most splendid in the world</em>
+    </p>
+    <a href="hangzhou.html" class="cta-btn">
+      Discover the City <span class="arrow">→</span>
+    </a>
+  </div>
+  <div class="scroll-hint">
+    <span>Enter</span>
+    <div class="scroll-dot"></div>
+  </div>
+</body>
+</html>

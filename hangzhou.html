@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hangzhou — Culture & Landscapes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=IM+Fell+English:ital@0;1&family=Noto+Serif+SC:wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #f7f2ea;
+      --parchment: #ede4d3;
+      --warm-white: #faf6f0;
+      --sand: #e8dece;
+      --ink: #2c2418;
+      --ink-soft: #4a3d2e;
+      --ink-muted: rgba(44,36,24,0.5);
+      --gold: #9a7040;
+      --gold-light: #c49a5a;
+      --celadon: #5a8a78;
+      --celadon-dark: #3d6b5a;
+      --rust: #8b4a2f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+    }
+
+    /* Paper texture */
+    body::before {
+      content: '';
+      position: fixed; inset: -50%; width: 200%; height: 200%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      opacity: 0.45; pointer-events: none; z-index: 100;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 0 0 6rem;
+      position: relative; overflow: hidden;
+      background: linear-gradient(160deg, #faf6f0 0%, #f0e8d8 55%, #e8dece 100%);
+    }
+
+    .hero-circles {
+      position: absolute; inset: 0; z-index: 1; overflow: hidden;
+    }
+    .hero-circles::before {
+      content: ''; position: absolute; top: -10%; right: -5%;
+      width: 55vw; height: 55vw; border-radius: 50%;
+      border: 1px solid rgba(90,138,120,0.12);
+      box-shadow: 0 0 0 30px rgba(90,138,120,0.04), 0 0 0 80px rgba(90,138,120,0.025);
+    }
+    .hero-circles::after {
+      content: ''; position: absolute; top: 5%; right: 5%;
+      width: 35vw; height: 35vw; border-radius: 50%;
+      border: 1px solid rgba(154,112,64,0.1);
+    }
+
+    .hero-illustration {
+      position: absolute; right: 0; top: 0; height: 100%; width: 55%;
+      z-index: 2; opacity: 0.3;
+    }
+
+    .hero-content {
+      position: relative; z-index: 10; padding: 0 8vw; max-width: 700px;
+    }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-family: 'IM Fell English', serif; font-style: italic;
+      font-size: 0.8rem; letter-spacing: 0.2em;
+      color: rgba(154,112,64,0.65); text-decoration: none;
+      text-transform: uppercase; margin-bottom: 3rem;
+      transition: color 0.3s ease; animation: fadeInLeft 1s ease forwards;
+    }
+    .back-link:hover { color: var(--gold); }
+
+    .hero-eyebrow {
+      font-family: 'IM Fell English', serif; font-style: italic;
+      font-size: clamp(0.75rem,1.5vw,0.9rem); letter-spacing: 0.35em;
+      color: var(--celadon); text-transform: uppercase; margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeInLeft 1s ease forwards 0.3s;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif; font-weight: 300;
+      font-size: clamp(3rem,8vw,6.5rem); line-height: 1.05; letter-spacing: -0.01em;
+      color: var(--ink); margin-bottom: 1rem;
+      opacity: 0; animation: fadeInLeft 1.2s ease forwards 0.5s;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+
+    .hero-subtitle {
+      font-family: 'Noto Serif SC', serif; font-weight: 300;
+      font-size: clamp(1.2rem,3vw,2rem); color: rgba(44,36,24,0.3);
+      letter-spacing: 0.3em; margin-bottom: 2rem;
+      opacity: 0; animation: fadeInLeft 1.2s ease forwards 0.7s;
+    }
+
+    .hero-divider {
+      display: flex; align-items: center; gap: 1rem; margin: 2rem 0;
+      opacity: 0; animation: fadeIn 1.5s ease forwards 1.1s;
+    }
+    .hero-divider::before, .hero-divider::after {
+      content: ''; flex: 1; max-width: 80px; height: 1px;
+    }
+    .hero-divider::before { background: linear-gradient(to right, transparent, rgba(154,112,64,0.45)); }
+    .hero-divider::after  { background: linear-gradient(to left,  transparent, rgba(154,112,64,0.45)); }
+    .hero-divider span { font-size: 0.6rem; letter-spacing: 0.3em; color: rgba(154,112,64,0.5); }
+
+    .hero-desc {
+      font-family: 'IM Fell English', serif; font-style: italic;
+      font-size: clamp(0.95rem,1.8vw,1.1rem); line-height: 1.9;
+      color: var(--ink-muted); max-width: 500px;
+      opacity: 0; animation: fadeInLeft 1.2s ease forwards 0.9s;
+    }
+
+    .scroll-line {
+      position: absolute; bottom: 2.5rem; right: 8vw;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      z-index: 10; opacity: 0; animation: fadeIn 2s ease forwards 1.5s;
+    }
+    .scroll-line span {
+      font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.65rem;
+      letter-spacing: 0.3em; color: rgba(44,36,24,0.3);
+      text-transform: uppercase; writing-mode: vertical-rl;
+    }
+    .scroll-line-bar {
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, rgba(154,112,64,0.5), transparent);
+      animation: linePulse 2.5s ease-in-out infinite;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 8rem 8vw; position: relative; }
+
+    .section-label {
+      font-family: 'Jost', sans-serif; font-weight: 300;
+      font-size: 0.68rem; letter-spacing: 0.45em; text-transform: uppercase;
+      color: var(--celadon); margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .section-label::after { content:''; width:40px; height:1px; background:var(--celadon); opacity:0.5; }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif; font-weight: 300;
+      font-size: clamp(2rem,5vw,3.5rem); line-height: 1.15;
+      color: var(--ink); margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    /* ── CULTURE SECTION ── */
+    .culture-section { background: var(--warm-white); overflow: hidden; }
+
+    .culture-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; margin-top: 4rem; background: rgba(154,112,64,0.12);
+    }
+
+    .culture-card {
+      background: var(--warm-white); padding: 3rem 2.5rem;
+      position: relative; overflow: hidden;
+      transition: background 0.4s ease;
+    }
+    .culture-card:hover { background: #f5efe4; }
+    .culture-card::before {
+      content:''; position:absolute; top:0; left:0; width:3px; height:0;
+      background: var(--gold); transition: height 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+    .culture-card:hover::before { height:100%; }
+
+    .card-num {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 4rem; font-weight: 300; color: rgba(154,112,64,0.1);
+      position: absolute; top: 1.5rem; right: 2rem; line-height: 1;
+      transition: color 0.4s ease;
+    }
+    .culture-card:hover .card-num { color: rgba(154,112,64,0.18); }
+
+    .card-icon { font-family:'Noto Serif SC',serif; font-size:1.8rem; color:var(--celadon); margin-bottom:1.2rem; display:block; }
+    .card-title { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.3rem; letter-spacing:0.05em; color:var(--ink); margin-bottom:0.8rem; }
+    .card-body { font-family:'IM Fell English',serif; font-style:italic; font-size:0.95rem; line-height:1.85; color:var(--ink-muted); }
+
+    /* ── DESTINATIONS ── */
+    .destinations-section { background: var(--cream); }
+
+    .dest-intro {
+      max-width: 55ch; font-family:'IM Fell English',serif; font-style:italic;
+      font-size: clamp(0.95rem,1.8vw,1.1rem); line-height: 1.9;
+      color: var(--ink-muted); margin-bottom: 4rem;
+    }
+
+    /* ── PHOTO CARDS ── */
+    .photo-cards {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; background: rgba(154,112,64,0.1);
+    }
+
+    .photo-card {
+      position: relative; overflow: hidden;
+      background: var(--parchment); cursor: default;
+    }
+    .photo-card.featured { grid-column: span 2; }
+
+    .photo-card-img {
+      width: 100%; height: 340px; object-fit: cover; display: block;
+      filter: brightness(0.88) saturate(0.88);
+      transition: transform 0.8s cubic-bezier(0.4,0,0.2,1), filter 0.6s ease;
+    }
+    .photo-card.featured .photo-card-img { height: 460px; }
+    .photo-card:hover .photo-card-img { transform: scale(1.04); filter: brightness(0.75) saturate(0.9); }
+
+    .photo-card::after {
+      content:''; position:absolute; top:0; left:0; width:3px; height:0;
+      background:var(--gold); transition:height 0.5s cubic-bezier(0.4,0,0.2,1); z-index:3;
+    }
+    .photo-card:hover::after { height:100%; }
+
+    .photo-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(44,36,24,0.85) 0%, rgba(44,36,24,0.2) 50%, transparent 100%);
+      z-index: 1;
+    }
+
+    .photo-card-body {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 2rem; z-index: 2;
+      transform: translateY(8px); transition: transform 0.4s ease;
+    }
+    .photo-card:hover .photo-card-body { transform: translateY(0); }
+
+    .photo-card-num { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:0.78rem; letter-spacing:0.3em; color:var(--gold-light); opacity:0.85; margin-bottom:0.4rem; display:block; }
+    .photo-card-name { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(1.4rem,2.5vw,2rem); color:#faf6f0; line-height:1.1; margin-bottom:0.25rem; }
+    .photo-card-chinese { font-family:'Noto Serif SC',serif; font-size:0.78rem; letter-spacing:0.25em; color:rgba(196,154,90,0.75); margin-bottom:0.8rem; display:block; }
+
+    .photo-card-desc {
+      font-family:'IM Fell English',serif; font-style:italic;
+      font-size:0.88rem; line-height:1.75; color:rgba(247,242,234,0.7);
+      max-width:480px; max-height:0; overflow:hidden;
+      transition: max-height 0.5s ease, opacity 0.4s ease; opacity:0;
+    }
+    .photo-card:hover .photo-card-desc { max-height:120px; opacity:1; }
+
+    .photo-card-tags {
+      display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.8rem;
+      opacity:0; transform:translateY(6px);
+      transition: opacity 0.4s ease 0.1s, transform 0.4s ease 0.1s;
+    }
+    .photo-card:hover .photo-card-tags { opacity:1; transform:translateY(0); }
+    .photo-card-tag {
+      font-family:'Jost',sans-serif; font-weight:300; font-size:0.6rem;
+      letter-spacing:0.25em; text-transform:uppercase; color:var(--celadon);
+      border:1px solid rgba(90,138,120,0.45); padding:0.25rem 0.65rem;
+    }
+
+    /* ── SEASONS ── */
+    .seasons-section { background: var(--warm-white); padding: 6rem 8vw; }
+
+    .seasons-grid {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 1px; margin-top: 4rem; background: rgba(154,112,64,0.1);
+    }
+
+    .season-card { background: var(--warm-white); padding: 2.5rem 2rem; text-align: center; transition: background 0.3s; }
+    .season-card:hover { background: #f5efe4; }
+    .season-glyph { font-size:2.5rem; display:block; margin-bottom:1rem; filter:grayscale(0.2); }
+    .season-name { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.4rem; color:var(--gold); margin-bottom:0.4rem; }
+    .season-chinese { font-family:'Noto Serif SC',serif; font-size:0.75rem; color:rgba(154,112,64,0.55); letter-spacing:0.3em; margin-bottom:1rem; }
+    .season-desc { font-family:'IM Fell English',serif; font-style:italic; font-size:0.88rem; line-height:1.8; color:var(--ink-muted); }
+
+    /* ── QUOTE ── */
+    .quote-section {
+      padding: 8rem 8vw 10rem; text-align: center;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--parchment) 100%);
+    }
+    .quote-mark { font-family:'Cormorant Garamond',serif; font-size:8rem; font-weight:300; color:rgba(154,112,64,0.1); line-height:0.6; display:block; margin-bottom:2rem; }
+    .quote-text { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1.4rem,3vw,2.2rem); font-weight:300; line-height:1.6; color:var(--ink); max-width:650px; margin:0 auto 2rem; }
+    .quote-divider { width:60px; height:1px; background:rgba(154,112,64,0.35); margin:1.5rem auto; }
+    .quote-attr { font-family:'Jost',sans-serif; font-weight:300; font-size:0.75rem; letter-spacing:0.35em; text-transform:uppercase; color:rgba(154,112,64,0.6); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(154,112,64,0.15);
+      padding: 3rem 8vw; display: flex; align-items: center; justify-content: space-between;
+      background: var(--parchment);
+    }
+    .footer-logo { font-family:'Noto Serif SC',serif; font-size:1.5rem; color:rgba(154,112,64,0.6); letter-spacing:0.15em; }
+    .footer-text { font-family:'IM Fell English',serif; font-style:italic; font-size:0.8rem; color:rgba(44,36,24,0.35); letter-spacing:0.1em; }
+    .footer-back { display:inline-flex; align-items:center; gap:0.5rem; font-family:'Jost',sans-serif; font-weight:300; font-size:0.7rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(154,112,64,0.6); text-decoration:none; transition:color 0.3s; }
+    .footer-back:hover { color:var(--gold); }
+
+    /* Responsive */
+    @media (max-width:900px) { .photo-cards { grid-template-columns:1fr 1fr; } .photo-card.featured { grid-column:span 2; } }
+    @media (max-width:768px) { .culture-grid { grid-template-columns:1fr; } .seasons-grid { grid-template-columns:1fr 1fr; } footer { flex-direction:column; gap:1rem; text-align:center; } .hero-illustration { opacity:0.15; width:100%; } }
+    @media (max-width:600px) { .photo-cards { grid-template-columns:1fr; } .photo-card.featured { grid-column:span 1; } .photo-card-img,.photo-card.featured .photo-card-img { height:260px; } }
+
+    @keyframes fadeIn { to { opacity:1; } }
+    @keyframes fadeInLeft { from { opacity:0; transform:translateX(-20px); } to { opacity:1; transform:translateX(0); } }
+    @keyframes linePulse { 0%,100% { opacity:0.3; transform:scaleY(1); } 50% { opacity:1; transform:scaleY(1.15); } }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-circles"></div>
+
+    <svg class="hero-illustration" viewBox="0 0 600 700" preserveAspectRatio="xMaxYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="rg1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#5a8a78" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#5a8a78" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="300" cy="420" r="250" fill="none" stroke="#5a8a78" stroke-width="0.6" opacity="0.25"/>
+      <circle cx="300" cy="420" r="200" fill="none" stroke="#5a8a78" stroke-width="0.6" opacity="0.2"/>
+      <circle cx="300" cy="420" r="150" fill="none" stroke="#5a8a78" stroke-width="0.6" opacity="0.15"/>
+      <circle cx="300" cy="420" r="100" fill="none" stroke="#5a8a78" stroke-width="0.6" opacity="0.12"/>
+      <circle cx="300" cy="420" r="60" fill="url(#rg1)" stroke="#5a8a78" stroke-width="0.6" opacity="0.2"/>
+      <path d="M0,350 L150,150 L250,250 L350,80 L480,200 L600,120 L600,700 L0,700 Z" fill="#9a7040" opacity="0.07"/>
+      <path d="M0,450 L200,280 L350,380 L500,200 L600,300 L600,700 L0,700 Z" fill="#5a8a78" opacity="0.07"/>
+      <g transform="translate(320,220)" fill="#9a7040" opacity="0.28">
+        <rect x="-1.5" y="70" width="3" height="80"/>
+        <polygon points="-9,70 9,70 6,60 -6,60"/>
+        <rect x="-7" y="56" width="14" height="4"/>
+        <polygon points="-12,56 12,56 9,46 -9,46"/>
+        <rect x="-10" y="42" width="20" height="4"/>
+        <polygon points="-15,42 15,42 12,32 -12,32"/>
+        <rect x="-13" y="28" width="26" height="4"/>
+        <polygon points="-18,28 18,28 15,18 -15,18"/>
+        <rect x="-16" y="14" width="32" height="4"/>
+        <polygon points="-7,14 7,14 0,2"/>
+      </g>
+    </svg>
+
+    <div class="hero-content">
+      <a href="index.html" class="back-link">← Return to Cover</a>
+      <p class="hero-eyebrow">Zhejiang Province · Eastern China</p>
+      <h1 class="hero-title">Heaven on<br><em>Earth</em></h1>
+      <p class="hero-subtitle">天堂之城</p>
+      <div class="hero-divider"><span>◆</span></div>
+      <p class="hero-desc">Hangzhou, the ancient capital of the Southern Song Dynasty, rests among silk-veiled hills and jade-coloured waters. A city where classical poetry lives in the morning mist and every stone path leads to something timeless.</p>
+    </div>
+    <div class="scroll-line">
+      <div class="scroll-line-bar"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── CULTURE ── -->
+  <section class="culture-section">
+    <p class="section-label">Living Heritage</p>
+    <h2 class="section-title">The Soul of <em>Hangzhou</em></h2>
+    <div class="culture-grid">
+      <div class="culture-card">
+        <span class="card-num">01</span>
+        <span class="card-icon">茶</span>
+        <h3 class="card-title">Longjing Tea Culture</h3>
+        <p class="card-body">Grown on the terraced slopes around Dragon Well village, Longjing — or Dragon Well tea — is among China's most revered green teas. Each April, skilled pickers harvest the tender first flush by hand; the leaves are then pan-fired to preserve their jade-flat shape and sweet chestnut fragrance. To drink it is to taste an entire season compressed into a single cup.</p>
+      </div>
+      <div class="culture-card">
+        <span class="card-num">02</span>
+        <span class="card-icon">绸</span>
+        <h3 class="card-title">The Art of Silk</h3>
+        <p class="card-body">For two thousand years, Hangzhou was the beating heart of China's silk trade. The China National Silk Museum preserves this legacy — its galleries hold embroidered scrolls, imperial robes, and the delicate threads of Tang Dynasty looms. Weavers still work with jacquard patterns that require months to complete; each bolt of fabric is a quiet act of meditation.</p>
+      </div>
+      <div class="culture-card">
+        <span class="card-num">03</span>
+        <span class="card-icon">曲</span>
+        <h3 class="card-title">Yue Opera Tradition</h3>
+        <p class="card-body">Born in the rice paddies of Zhejiang, Yue Opera is one of China's most lyrical dramatic forms. Performed in a soft Wu dialect, its melodies float rather than resound — closer to poetry than performance. Attending an evening of Yue Opera in Hangzhou's intimate teahouse theatres is to experience a form of beauty unchanged for over a century.</p>
+      </div>
+      <div class="culture-card">
+        <span class="card-num">04</span>
+        <span class="card-icon">墨</span>
+        <h3 class="card-title">Classical Gardens &amp; Ink Arts</h3>
+        <p class="card-body">Hangzhou's scholarly tradition runs deep. The Zhejiang Provincial Museum houses bronzes, ceramics, and calligraphy scrolls tracing four thousand years of civilisation. The city's courtyard gardens — designed according to principles of borrowed scenery and asymmetric balance — are themselves living artworks: compositions of stone, water, bamboo, and silence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DESTINATIONS ── -->
+  <section class="destinations-section">
+    <p class="section-label">Places to Discover</p>
+    <h2 class="section-title">Sacred Landscapes &amp; <em>Hidden Places</em></h2>
+    <p class="dest-intro">From the silver mirror of West Lake to the ancient grottoes of Lingyin, Hangzhou offers a landscape where every vista has been contemplated by poets and painters for a thousand years.</p>
+
+    <div class="photo-cards">
+
+      <!-- 01 West Lake — featured -->
+      <div class="photo-card featured">
+        <img class="photo-card-img" id="img-westlake"
+          src="西湖.jfif"
+          alt="West Lake Hangzhou 西湖"/>
+        <div class="photo-card-overlay"></div>
+        <div class="photo-card-body">
+          <span class="photo-card-num">01 · West Lake</span>
+          <h3 class="photo-card-name">西湖</h3>
+          <span class="photo-card-chinese">Xī Hú</span>
+          <p class="photo-card-desc">A UNESCO World Heritage landscape of pavilions, causeways, and willow-fringed shores. The "Ten Scenes of West Lake" — each composed like a classical painting — change with every season and hour of light.</p>
+          <div class="photo-card-tags">
+            <span class="photo-card-tag">UNESCO</span>
+            <span class="photo-card-tag">Scenic</span>
+            <span class="photo-card-tag">Walking</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 Lingyin Temple -->
+      <div class="photo-card">
+        <img class="photo-card-img" id="img-lingyin"
+          src="灵隐寺.jpg"
+          alt="Lingyin Temple Hangzhou 灵隐寺"/>
+        <div class="photo-card-overlay"></div>
+        <div class="photo-card-body">
+          <span class="photo-card-num">02 · Lingyin Temple</span>
+          <h3 class="photo-card-name">灵隐寺</h3>
+          <span class="photo-card-chinese">Líng Yǐn Sì</span>
+          <p class="photo-card-desc">Nestled among forested peaks, this 1,700-year-old Buddhist sanctuary is one of China's most storied temples, with cliff faces carved with hundreds of stone Buddhas.</p>
+          <div class="photo-card-tags">
+            <span class="photo-card-tag">Buddhist</span>
+            <span class="photo-card-tag">Ancient</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 Longjing Tea Village -->
+      <div class="photo-card">
+        <img class="photo-card-img" id="img-longjing"
+          src="龙井村.jfif"
+          alt="Longjing tea plantation Hangzhou 龙井"/>
+        <div class="photo-card-overlay"></div>
+        <div class="photo-card-body">
+          <span class="photo-card-num">03 · Longjing Village</span>
+          <h3 class="photo-card-name">龙井村</h3>
+          <span class="photo-card-chinese">Lóng Jǐng Cūn</span>
+          <p class="photo-card-desc">Terraced hills of jade-green tea bushes above the city. In spring, the air carries the warmth of freshly roasted leaves, and local families offer tastings at home.</p>
+          <div class="photo-card-tags">
+            <span class="photo-card-tag">Tea</span>
+            <span class="photo-card-tag">Spring</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 Six Harmonies Pagoda -->
+      <div class="photo-card">
+        <img class="photo-card-img" id="img-pagoda"
+          src="六和塔.jfif"
+          alt="Six Harmonies Pagoda Hangzhou 六和塔"/>
+        <div class="photo-card-overlay"></div>
+        <div class="photo-card-body">
+          <span class="photo-card-num">04 · Six Harmonies Pagoda</span>
+          <h3 class="photo-card-name">六和塔</h3>
+          <span class="photo-card-chinese">Liù Hé Tǎ</span>
+          <p class="photo-card-desc">Built in 970 AD above the Qiantang River. Climb its thirteen tiers for a sweeping view of the river stretching endlessly toward the sea.</p>
+          <div class="photo-card-tags">
+            <span class="photo-card-tag">Pagoda</span>
+            <span class="photo-card-tag">River View</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 Wuzhen Water Town — featured -->
+      <div class="photo-card featured">
+        <img class="photo-card-img" id="img-wuzhen"
+          src="乌镇.jfif"
+          alt="Wuzhen water town canal 乌镇"/>
+        <div class="photo-card-overlay"></div>
+        <div class="photo-card-body">
+          <span class="photo-card-num">05 · Wuzhen Water Town</span>
+          <h3 class="photo-card-name">乌镇</h3>
+          <span class="photo-card-chinese">Wū Zhèn</span>
+          <p class="photo-card-desc">An hour from Hangzhou, this ancient canal town of black-tiled roofs and stone bridges feels lifted from a Song Dynasty scroll. At dusk, red lanterns reflected in still water create a scene of absolute stillness.</p>
+          <div class="photo-card-tags">
+            <span class="photo-card-tag">Canal Town</span>
+            <span class="photo-card-tag">Traditional</span>
+            <span class="photo-card-tag">Day Trip</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+  // Images are now loaded directly via src attribute
+  </script>
+
+  <!-- ── SEASONS ── -->
+  <section class="seasons-section">
+    <p class="section-label">When to Visit</p>
+    <h2 class="section-title">Four Faces of <em>the City</em></h2>
+    <div class="seasons-grid">
+      <div class="season-card">
+        <span class="season-glyph">🌸</span>
+        <p class="season-name">Spring</p>
+        <p class="season-chinese">春 · March–May</p>
+        <p class="season-desc">Peach blossoms along Su Causeway; the first flush of Longjing tea; soft rain and jade-green hills awakening from winter.</p>
+      </div>
+      <div class="season-card">
+        <span class="season-glyph">🪷</span>
+        <p class="season-name">Summer</p>
+        <p class="season-chinese">夏 · June–August</p>
+        <p class="season-desc">Lotus flowers bloom across the lake; evening boat trips under lantern light; the air heavy with the scent of osmanthus.</p>
+      </div>
+      <div class="season-card">
+        <span class="season-glyph">🍂</span>
+        <p class="season-name">Autumn</p>
+        <p class="season-chinese">秋 · Sept–Nov</p>
+        <p class="season-desc">The golden osmanthus season — Hangzhou's most beloved. Crimson maples frame West Lake; the Qiantang tidal bore reaches its peak.</p>
+      </div>
+      <div class="season-card">
+        <span class="season-glyph">❄️</span>
+        <p class="season-name">Winter</p>
+        <p class="season-chinese">冬 · Dec–Feb</p>
+        <p class="season-desc">A rare dusting of snow transforms West Lake into ink-wash poetry. The plum blossoms bloom; the city belongs to the contemplative few.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── QUOTE ── -->
+  <section class="quote-section">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">Above is heaven; below are Suzhou and Hangzhou.</p>
+    <div class="quote-divider"></div>
+    <p class="quote-attr">— Chinese Proverb, Song Dynasty</p>
+    <br/><br/>
+    <p style="font-family:'IM Fell English',serif;font-style:italic;font-size:0.95rem;color:var(--ink-muted);max-width:420px;margin:0 auto;line-height:1.9;">
+      Some cities are admired. Some are visited. A rare few become part of you — their light, their water, their silences woven quietly into memory.
+    </p>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <span class="footer-logo">杭州</span>
+    <span class="footer-text">Hangzhou, Zhejiang Province · People's Republic of China</span>
+    <a href="index.html" class="footer-back">← Back to Cover</a>
+  </footer>
+
+</body>
+</html>
